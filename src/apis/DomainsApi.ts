@@ -333,7 +333,7 @@ export class DomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details.
+     * Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details. Redirect mode and preserve_path are derived from url: https://www.<domain>/ is bare-to-www (apex_to_www, preserve path); https://<domain>/ is www-to-bare (fixed, preserve path); any other http(s) URL is a fixed redirect that drops the path.
      */
     async addDomainRedirectRaw(requestParameters: AddDomainRedirectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddDomainRedirectResponseContent>> {
         const requestOptions = await this.addDomainRedirectRequestOpts(requestParameters);
@@ -343,7 +343,7 @@ export class DomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details.
+     * Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details. Redirect mode and preserve_path are derived from url: https://www.<domain>/ is bare-to-www (apex_to_www, preserve path); https://<domain>/ is www-to-bare (fixed, preserve path); any other http(s) URL is a fixed redirect that drops the path.
      */
     async addDomainRedirect(requestParameters: AddDomainRedirectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddDomainRedirectResponseContent> {
         const response = await this.addDomainRedirectRaw(requestParameters, initOverrides);
@@ -711,7 +711,7 @@ export class DomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves redirect configuration and DNS readiness flags for an owned domain.
+     * Retrieves redirect configuration and DNS readiness flags for an owned domain. Response includes optional mode/preserve_path on the redirect and DNS flags (uses_our_nameservers, zone_exists, https_ready, preflight_code, preflight_name) when upstream provides them.
      */
     async getDomainRedirectDetailsRaw(requestParameters: GetDomainRedirectDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDomainRedirectDetailsResponseContent>> {
         const requestOptions = await this.getDomainRedirectDetailsRequestOpts(requestParameters);
@@ -721,7 +721,7 @@ export class DomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves redirect configuration and DNS readiness flags for an owned domain.
+     * Retrieves redirect configuration and DNS readiness flags for an owned domain. Response includes optional mode/preserve_path on the redirect and DNS flags (uses_our_nameservers, zone_exists, https_ready, preflight_code, preflight_name) when upstream provides them.
      */
     async getDomainRedirectDetails(requestParameters: GetDomainRedirectDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDomainRedirectDetailsResponseContent> {
         const response = await this.getDomainRedirectDetailsRaw(requestParameters, initOverrides);

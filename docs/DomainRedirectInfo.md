@@ -12,6 +12,8 @@ Name | Type
 `url` | string
 `type` | string
 `address` | string
+`mode` | string
+`preservePath` | boolean
 
 ## Example
 
@@ -25,6 +27,8 @@ const example = {
   "url": null,
   "type": null,
   "address": null,
+  "mode": null,
+  "preservePath": null,
 } satisfies DomainRedirectInfo
 
 console.log(example)

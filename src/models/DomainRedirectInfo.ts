@@ -49,6 +49,18 @@ export interface DomainRedirectInfo {
      * @memberof DomainRedirectInfo
      */
     address?: string;
+    /**
+     * Redirect mode from upstream: fixed or apex_to_www. Derived from the target URL on create/update.
+     * @type {string}
+     * @memberof DomainRedirectInfo
+     */
+    mode?: string;
+    /**
+     * When true, the redirector preserves the request path when forwarding
+     * @type {boolean}
+     * @memberof DomainRedirectInfo
+     */
+    preservePath?: boolean;
 }
 
 /**
@@ -73,6 +85,8 @@ export function DomainRedirectInfoFromJSONTyped(json: any, ignoreDiscriminator: 
         'url': json['url'] == null ? undefined : json['url'],
         'type': json['type'] == null ? undefined : json['type'],
         'address': json['address'] == null ? undefined : json['address'],
+        'mode': json['mode'] == null ? undefined : json['mode'],
+        'preservePath': json['preserve_path'] == null ? undefined : json['preserve_path'],
     };
 }
 
@@ -92,6 +106,8 @@ export function DomainRedirectInfoToJSONTyped(value?: DomainRedirectInfo | null,
         'url': value['url'],
         'type': value['type'],
         'address': value['address'],
+        'mode': value['mode'],
+        'preserve_path': value['preservePath'],
     };
 }
 

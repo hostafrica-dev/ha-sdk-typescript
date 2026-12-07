@@ -408,7 +408,7 @@ export class DNSApi extends runtime.BaseAPI {
     }
 
     /**
-     * Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present. DirectAdmin rows with null zone_id are not supported by upstream deletezone.
+     * Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present.
      */
     async deleteDnsZoneRaw(requestParameters: DeleteDnsZoneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteDnsZoneResponseContent>> {
         const requestOptions = await this.deleteDnsZoneRequestOpts(requestParameters);
@@ -418,7 +418,7 @@ export class DNSApi extends runtime.BaseAPI {
     }
 
     /**
-     * Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present. DirectAdmin rows with null zone_id are not supported by upstream deletezone.
+     * Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present.
      */
     async deleteDnsZone(requestParameters: DeleteDnsZoneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteDnsZoneResponseContent> {
         const response = await this.deleteDnsZoneRaw(requestParameters, initOverrides);

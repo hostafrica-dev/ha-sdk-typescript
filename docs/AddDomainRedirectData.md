@@ -10,6 +10,9 @@ Name | Type
 `domain` | string
 `url` | string
 `type` | string
+`mode` | string
+`preservePath` | boolean
+`dns` | [DomainRedirectDnsStatus](DomainRedirectDnsStatus.md)
 
 ## Example
 
@@ -22,6 +25,9 @@ const example = {
   "domain": null,
   "url": null,
   "type": null,
+  "mode": null,
+  "preservePath": null,
+  "dns": null,
 } satisfies AddDomainRedirectData
 
 console.log(example)

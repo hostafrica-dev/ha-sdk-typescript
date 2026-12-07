@@ -8,8 +8,13 @@ DNS readiness flags for domain redirect setup
 Name | Type
 ------------ | -------------
 `zoneMissing` | boolean
+`zoneExists` | boolean
 `hasARecord` | boolean
 `overrideRequired` | boolean
+`usesOurNameservers` | boolean
+`httpsReady` | boolean
+`preflightCode` | string
+`preflightName` | string
 `conflictingRecords` | [Array&lt;DomainRedirectConflictingRecord&gt;](DomainRedirectConflictingRecord.md)
 
 ## Example
@@ -20,8 +25,13 @@ import type { DomainRedirectDnsStatus } from '@hostafrica/ha-sdk-typescript'
 // TODO: Update the object below with actual values
 const example = {
   "zoneMissing": null,
+  "zoneExists": null,
   "hasARecord": null,
   "overrideRequired": null,
+  "usesOurNameservers": null,
+  "httpsReady": null,
+  "preflightCode": null,
+  "preflightName": null,
   "conflictingRecords": null,
 } satisfies DomainRedirectDnsStatus
 

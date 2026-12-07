@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { DomainRedirectDnsStatus } from './DomainRedirectDnsStatus.js';
+import {
+    DomainRedirectDnsStatusFromJSON,
+    DomainRedirectDnsStatusFromJSONTyped,
+    DomainRedirectDnsStatusToJSON,
+    DomainRedirectDnsStatusToJSONTyped,
+} from './DomainRedirectDnsStatus.js';
+
 /**
  * 
  * @export
@@ -43,6 +51,24 @@ export interface AddDomainRedirectData {
      * @memberof AddDomainRedirectData
      */
     type?: string;
+    /**
+     * Redirect mode from upstream: fixed or apex_to_www
+     * @type {string}
+     * @memberof AddDomainRedirectData
+     */
+    mode?: string;
+    /**
+     * When true, the redirector preserves the request path when forwarding
+     * @type {boolean}
+     * @memberof AddDomainRedirectData
+     */
+    preservePath?: boolean;
+    /**
+     * 
+     * @type {DomainRedirectDnsStatus}
+     * @memberof AddDomainRedirectData
+     */
+    dns?: DomainRedirectDnsStatus;
 }
 
 /**
@@ -67,6 +93,9 @@ export function AddDomainRedirectDataFromJSONTyped(json: any, ignoreDiscriminato
         'domain': json['domain'] == null ? undefined : json['domain'],
         'url': json['url'] == null ? undefined : json['url'],
         'type': json['type'] == null ? undefined : json['type'],
+        'mode': json['mode'] == null ? undefined : json['mode'],
+        'preservePath': json['preserve_path'] == null ? undefined : json['preserve_path'],
+        'dns': json['dns'] == null ? undefined : DomainRedirectDnsStatusFromJSON(json['dns']),
     };
 }
 
@@ -85,6 +114,9 @@ export function AddDomainRedirectDataToJSONTyped(value?: AddDomainRedirectData |
         'domain': value['domain'],
         'url': value['url'],
         'type': value['type'],
+        'mode': value['mode'],
+        'preserve_path': value['preservePath'],
+        'dns': DomainRedirectDnsStatusToJSON(value['dns']),
     };
 }
 

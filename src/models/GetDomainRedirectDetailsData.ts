@@ -46,6 +46,12 @@ export interface GetDomainRedirectDetailsData {
      */
     domain?: string;
     /**
+     * True when a redirect is configured for this domain
+     * @type {boolean}
+     * @memberof GetDomainRedirectDetailsData
+     */
+    configured?: boolean;
+    /**
      * Redirect target URL when configured
      * @type {string}
      * @memberof GetDomainRedirectDetailsData
@@ -63,6 +69,18 @@ export interface GetDomainRedirectDetailsData {
      * @memberof GetDomainRedirectDetailsData
      */
     address?: string;
+    /**
+     * Redirect mode from upstream: fixed or apex_to_www
+     * @type {string}
+     * @memberof GetDomainRedirectDetailsData
+     */
+    mode?: string;
+    /**
+     * When true, the redirector preserves the request path when forwarding
+     * @type {boolean}
+     * @memberof GetDomainRedirectDetailsData
+     */
+    preservePath?: boolean;
     /**
      * 
      * @type {DomainRedirectDnsStatus}
@@ -92,9 +110,12 @@ export function GetDomainRedirectDetailsDataFromJSONTyped(json: any, ignoreDiscr
         'message': json['message'],
         'domainId': json['domain_id'] == null ? undefined : json['domain_id'],
         'domain': json['domain'] == null ? undefined : json['domain'],
+        'configured': json['configured'] == null ? undefined : json['configured'],
         'url': json['url'] == null ? undefined : json['url'],
         'type': json['type'] == null ? undefined : json['type'],
         'address': json['address'] == null ? undefined : json['address'],
+        'mode': json['mode'] == null ? undefined : json['mode'],
+        'preservePath': json['preserve_path'] == null ? undefined : json['preserve_path'],
         'dns': json['dns'] == null ? undefined : DomainRedirectDnsStatusFromJSON(json['dns']),
     };
 }
@@ -113,9 +134,12 @@ export function GetDomainRedirectDetailsDataToJSONTyped(value?: GetDomainRedirec
         'message': value['message'],
         'domain_id': value['domainId'],
         'domain': value['domain'],
+        'configured': value['configured'],
         'url': value['url'],
         'type': value['type'],
         'address': value['address'],
+        'mode': value['mode'],
+        'preserve_path': value['preservePath'],
         'dns': DomainRedirectDnsStatusToJSON(value['dns']),
     };
 }

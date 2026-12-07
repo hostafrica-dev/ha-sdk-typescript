@@ -9,9 +9,12 @@ Name | Type
 `message` | string
 `domainId` | string
 `domain` | string
+`configured` | boolean
 `url` | string
 `type` | string
 `address` | string
+`mode` | string
+`preservePath` | boolean
 `dns` | [DomainRedirectDnsStatus](DomainRedirectDnsStatus.md)
 
 ## Example
@@ -24,9 +27,12 @@ const example = {
   "message": null,
   "domainId": null,
   "domain": null,
+  "configured": null,
   "url": null,
   "type": null,
   "address": null,
+  "mode": null,
+  "preservePath": null,
   "dns": null,
 } satisfies GetDomainRedirectDetailsData
 

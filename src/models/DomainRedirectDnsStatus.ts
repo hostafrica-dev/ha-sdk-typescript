@@ -34,7 +34,13 @@ export interface DomainRedirectDnsStatus {
      */
     zoneMissing?: boolean;
     /**
-     * True when @ and www A records point at the redirector
+     * Passed through when upstream sends it. On get-redirect-details it is the complement of zone_missing. Omitted from add-redirect, which returns preflight fields only.
+     * @type {boolean}
+     * @memberof DomainRedirectDnsStatus
+     */
+    zoneExists?: boolean;
+    /**
+     * True when the names this redirect serves already point at the redirector. A fixed URL checks @ and www. A bare-to-www redirect (apex_to_www) checks @ only. A www-to-bare redirect checks www only.
      * @type {boolean}
      * @memberof DomainRedirectDnsStatus
      */
@@ -46,7 +52,31 @@ export interface DomainRedirectDnsStatus {
      */
     overrideRequired?: boolean;
     /**
-     * Conflicting A records that would be replaced when override=true
+     * Advisory: true when the domain is delegated to HostAfrica nameservers
+     * @type {boolean}
+     * @memberof DomainRedirectDnsStatus
+     */
+    usesOurNameservers?: boolean;
+    /**
+     * True when authoritative DNS for the redirect names is ready for HTTPS. Omitted when no redirect is configured or upstream did not run preflight.
+     * @type {boolean}
+     * @memberof DomainRedirectDnsStatus
+     */
+    httpsReady?: boolean;
+    /**
+     * Preflight failure code when https_ready is false (e.g. dns_ns_unreachable). Omitted when ready or not applicable.
+     * @type {string}
+     * @memberof DomainRedirectDnsStatus
+     */
+    preflightCode?: string;
+    /**
+     * Hostname that failed preflight. Omitted when none failed.
+     * @type {string}
+     * @memberof DomainRedirectDnsStatus
+     */
+    preflightName?: string;
+    /**
+     * Conflicting A records that would be replaced when override=true. Omitted when there are none.
      * @type {Array<DomainRedirectConflictingRecord>}
      * @memberof DomainRedirectDnsStatus
      */
@@ -71,8 +101,13 @@ export function DomainRedirectDnsStatusFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'zoneMissing': json['zone_missing'] == null ? undefined : json['zone_missing'],
+        'zoneExists': json['zone_exists'] == null ? undefined : json['zone_exists'],
         'hasARecord': json['has_a_record'] == null ? undefined : json['has_a_record'],
         'overrideRequired': json['override_required'] == null ? undefined : json['override_required'],
+        'usesOurNameservers': json['uses_our_nameservers'] == null ? undefined : json['uses_our_nameservers'],
+        'httpsReady': json['https_ready'] == null ? undefined : json['https_ready'],
+        'preflightCode': json['preflight_code'] == null ? undefined : json['preflight_code'],
+        'preflightName': json['preflight_name'] == null ? undefined : json['preflight_name'],
         'conflictingRecords': json['conflicting_records'] == null ? undefined : ((json['conflicting_records'] as Array<any>).map(DomainRedirectConflictingRecordFromJSON)),
     };
 }
@@ -89,8 +124,13 @@ export function DomainRedirectDnsStatusToJSONTyped(value?: DomainRedirectDnsStat
     return {
         
         'zone_missing': value['zoneMissing'],
+        'zone_exists': value['zoneExists'],
         'has_a_record': value['hasARecord'],
         'override_required': value['overrideRequired'],
+        'uses_our_nameservers': value['usesOurNameservers'],
+        'https_ready': value['httpsReady'],
+        'preflight_code': value['preflightCode'],
+        'preflight_name': value['preflightName'],
         'conflicting_records': value['conflictingRecords'] == null ? undefined : ((value['conflictingRecords'] as Array<any>).map(DomainRedirectConflictingRecordToJSON)),
     };
 }

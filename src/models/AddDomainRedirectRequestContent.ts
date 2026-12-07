@@ -26,7 +26,7 @@ export interface AddDomainRedirectRequestContent {
      */
     domainId: string;
     /**
-     * Redirect target URL (absolute http(s) URL)
+     * Redirect target URL (absolute http(s) URL). Special same-site forms: https://www.<domain>/ (bare→www) and https://<domain>/ (www→bare).
      * @type {string}
      * @memberof AddDomainRedirectRequestContent
      */
